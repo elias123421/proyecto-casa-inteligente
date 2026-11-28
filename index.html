@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Casa Inteligente | Proyecto Aula</title>
+    <title>Casa Inteligente | 5IM9 - CECyT 3 IPN</title>
     <style>
         body {
             margin: 0;
@@ -14,8 +14,31 @@
             line-height: 1.5;
         }
 
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 1.5rem;
+            background: #141821;
+            border-bottom: 1px solid #2b3344;
+            font-size: 0.9rem;
+        }
+
+        .logos {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logos img {
+            height: 36px;
+            width: auto;
+            object-fit: contain;
+        }
+
         header {
-            padding: 2.5rem 1.5rem;
+            padding: 2rem 1.5rem;
             text-align: center;
             background: #1a1f29;
             border-bottom: 1px solid #2b3344;
@@ -84,10 +107,33 @@
         button.secondary {
             background: #2b3344;
         }
+
+        footer {
+            margin-top: 3rem;
+            padding: 1.25rem 1.5rem;
+            background: #141821;
+            border-top: 1px solid #2b3344;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.9rem;
+        }
     </style>
 </head>
 
 <body>
+    <div class="topbar">
+        <div>
+            <strong>Grupo 5IM9</strong> · Sistemas Digitales · CECyT 3 "Estanislao Ramírez Ruiz" · IPN
+        </div>
+        <div class="logos">
+            <img src="assets/fotos/logo-ipn.png" alt="Logo IPN" onerror="this.style.display='none'" />
+            <img src="assets/fotos/logo-cecyt3.png" alt="Logo CECyT 3" onerror="this.style.display='none'" />
+        </div>
+    </div>
+
     <header>
         <h1>Casa Inteligente</h1>
         <p>Proyecto Aula — Integración de módulos, pruebas y evidencias del equipo</p>
@@ -118,8 +164,17 @@
         </section>
     </main>
 
+    <footer>
+        <div>
+            <strong>5IM9 · Sistemas Digitales</strong> — CECyT 3 · Instituto Politécnico Nacional (IPN)
+        </div>
+        <div class="logos">
+            <img src="assets/fotos/logo-ipn.png" alt="Logo IPN" onerror="this.style.display='none'" />
+            <img src="assets/fotos/logo-cecyt3.png" alt="Logo CECyT 3" onerror="this.style.display='none'" />
+        </div>
+    </footer>
+
     <script>
-        // 1. Edita aquí los proyectos que integraron en su casa inteligente
         const MODULES = [
             {
                 titulo: "Iluminación y control",
@@ -138,7 +193,6 @@
             }
         ];
 
-        // 2. Edita aquí tus fotos y videos cómicos (pon tus archivos en assets/fotos/ o assets/videos/)
         const BLOOPERS = [
             {
                 tipo: "chamba",
