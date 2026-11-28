@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Casa Inteligente | Proyecto Aula</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #111318;
+            color: #f3f4f6;
+            line-height: 1.5;
+        }
+
+        header {
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            background: #1a1f29;
+            border-bottom: 1px solid #2b3344;
+        }
+
+        main {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        h2 {
+            margin-top: 2.5rem;
+            border-bottom: 1px solid #2b3344;
+            padding-bottom: 0.4rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .card {
+            background: #1a1f29;
+            border: 1px solid #2b3344;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .card img,
+        .card video {
+            width: 100%;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            background: #0d0f14;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            background: #283548;
+            color: #93c5fd;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+
+        .filters {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.5rem 0.9rem;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button.secondary {
+            background: #2b3344;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Casa Inteligente</h1>
+        <p>Proyecto Aula — Integración de módulos, pruebas y evidencias del equipo</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>¿Qué hicimos?</h2>
+            <p>
+                Reunimos varios proyectos individuales dentro de una maqueta o prototipo de casa inteligente.
+                Aquí mostramos los módulos principales que funcionan en conjunto.
+            </p>
+            <div id="modules-container" class="grid"></div>
+        </section>
+
+        <section>
+            <h2>Material extra y bloopers</h2>
+            <p>Fotos y videos sin orden cronológico: avances, fallas y compañeros distraídos con el celular.</p>
+
+            <div class="filters">
+                <button onclick="renderBloopers('todos', this)">Todo</button>
+                <button class="secondary" onclick="renderBloopers('chamba', this)">Sí trabajaron</button>
+                <button class="secondary" onclick="renderBloopers('celular', this)">Modo celular</button>
+                <button class="secondary" onclick="renderBloopers('video', this)">Videos</button>
+            </div>
+
+            <div id="bloopers-container" class="grid"></div>
+        </section>
+    </main>
+
+    <script>
+        // 1. Edita aquí los proyectos que integraron en su casa inteligente
+        const MODULES = [
+            {
+                titulo: "Iluminación y control",
+                detalle: "Control de luces y cargas dentro de la casa.",
+                extra: "Sensores / actuadores usados"
+            },
+            {
+                titulo: "Seguridad y alertas",
+                detalle: "Detección o avisos en accesos y zonas clave.",
+                extra: "Pruebas y calibración"
+            },
+            {
+                titulo: "Automatización general",
+                detalle: "Integración de los módulos para funcionar juntos.",
+                extra: "Fuente y cableado"
+            }
+        ];
+
+        // 2. Edita aquí tus fotos y videos cómicos (pon tus archivos en assets/fotos/ o assets/videos/)
+        const BLOOPERS = [
+            {
+                tipo: "chamba",
+                etiqueta: "Modo chamba",
+                titulo: "Armando el cableado",
+                nota: "Aquí sí estábamos conectando cosas sin que hiciera corto.",
+                foto: "assets/fotos/ejemplo1.jpg",
+                video: ""
+            },
+            {
+                tipo: "celular",
+                etiqueta: "Evidencia",
+                titulo: "Supervisando desde TikTok",
+                nota: "El avance del proyecto iba 100% mental.",
+                foto: "assets/fotos/ejemplo2.jpg",
+                video: ""
+            },
+            {
+                tipo: "video",
+                etiqueta: "Video",
+                titulo: "Prueba en vivo",
+                nota: "Video corto de las pruebas o del relajo en el salón.",
+                foto: "",
+                video: "assets/videos/ejemplo1.mp4"
+            }
+        ];
+
+        const modulesEl = document.getElementById("modules-container");
+        const bloopersEl = document.getElementById("bloopers-container");
+
+        modulesEl.innerHTML = MODULES.map(m => `
+      <article class="card">
+        <span class="tag">${m.extra}</span>
+        <h3>${m.titulo}</h3>
+        <p>${m.detalle}</p>
+      </article>
+    `).join("");
+
+        function renderBloopers(filtro, btn) {
+            document.querySelectorAll(".filters button").forEach(b => b.classList.add("secondary"));
+            if (btn) btn.classList.remove("secondary");
+
+            const items = filtro === "todos"
+                ? BLOOPERS
+                : BLOOPERS.filter(item => item.tipo === filtro);
+
+            bloopersEl.innerHTML = items.map(item => {
+                const media = item.video
+                    ? `<video src="${item.video}" controls></video>`
+                    : item.foto
+                        ? `<img src="${item.foto}" alt="${item.titulo}" />`
+                        : "";
+
+                return `
+          <article class="card">
+            <span class="tag">${item.etiqueta}</span>
+            ${media}
+            <h3>${item.titulo}</h3>
+            <p>${item.nota}</p>
+          </article>
+        `;
+            }).join("");
+        }
+
+        renderBloopers("todos");
+    </script>
+</body>
+
+</html>
