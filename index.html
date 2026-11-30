@@ -10,33 +10,42 @@
 
 <body>
     <div class="topbar">
-        <div>
-            <strong>Grupo 5IM9</strong> · Sistemas Digitales · CECyT 3 "Estanislao Ramírez Ruiz" · IPN · Ciclo 2027-1
+        <div class="brand-side-left">
+            <img src="assets/fotos/logo.ipn.png" alt="Logo IPN" class="logo-badge"
+                onerror="this.style.display='none'" />
         </div>
-        <div class="logos">
-            <img src="assets/fotos/logo.ipn.png" alt="Logo IPN" onerror="this.style.display='none'" />
-            <img src="assets/fotos/logo.cecyt3.png" alt="Logo CECyT 3" onerror="this.style.display='none'" />
+        <div class="brand-center">
+            <strong>Grupo 5IM9 · Sistemas Digitales</strong>
+            <span>CECyT 3 "Estanislao Ramírez Ruiz" · Instituto Politécnico Nacional · Ciclo 2027-1</span>
+        </div>
+        <div class="brand-side-right">
+            <img src="assets/fotos/logo.cecyt3.png" alt="Logo CECyT 3" class="logo-badge"
+                onerror="this.style.display='none'" />
         </div>
     </div>
 
     <header>
+        <span class="header-kicker">Proyecto Aula · Sistemas Digitales · 5IM9</span>
         <h1>Casa Inteligente</h1>
-        <p>Proyecto Aula — Integración de 9 sistemas electrónicos y digitales para el hogar · 5IM9 · CECyT 3 IPN</p>
+        <p>Integración de 9 sistemas electrónicos y digitales aplicados a la automatización, seguridad, monitoreo y
+            eficiencia en el hogar.</p>
     </header>
 
     <main>
         <section>
-            <h2>Sistemas integrados</h2>
-            <p>
-                Haz clic en cualquiera de los 9 sistemas para consultar su funcionamiento completo, componentes, lógica
-                de control y alcance real.
-            </p>
+            <div class="section-head">
+                <h2>Sistemas integrados</h2>
+                <p>Haz clic en cualquiera de los 9 cuadros para ver su objetivo, componentes, funcionamiento paso a paso
+                    y alcance real.</p>
+            </div>
             <div id="modules-container" class="grid"></div>
         </section>
 
         <section>
-            <h2>Video recopilación final</h2>
-            <p>Espacio reservado para la compilación general de fotos y videos de todos los proyectos.</p>
+            <div class="section-head">
+                <h2>Video recopilación final</h2>
+                <p>Espacio reservado para la compilación general de fotos y videos de todos los proyectos.</p>
+            </div>
             <div id="final-video-slot" class="video-slot"></div>
         </section>
     </main>
@@ -55,16 +64,22 @@
     </div>
 
     <footer>
-        <div>
-            <strong>5IM9 · Sistemas Digitales</strong> — CECyT 3 "Estanislao Ramírez Ruiz" · IPN · Ciclo 2027-1
+        <div class="brand-side-left">
+            <img src="assets/fotos/logo.ipn.png" alt="Logo IPN" class="logo-badge"
+                onerror="this.style.display='none'" />
         </div>
-        <div class="logos">
-            <img src="assets/fotos/logo.ipn.png" alt="Logo IPN" onerror="this.style.display='none'" />
-            <img src="assets/fotos/logo.cecyt3.png" alt="Logo CECyT 3" onerror="this.style.display='none'" />
+        <div class="brand-center">
+            <strong>5IM9 · Sistemas Digitales</strong>
+            <span>CECyT 3 "Estanislao Ramírez Ruiz" · IPN · Ciclo 2027-1</span>
+        </div>
+        <div class="brand-side-right">
+            <img src="assets/fotos/logo.cecyt3.png" alt="Logo CECyT 3" class="logo-badge"
+                onerror="this.style.display='none'" />
         </div>
     </footer>
 
     <script>
+        // Cuando tengas la compilación final, llena mp4Url (ej. "assets/videos/final.mp4") o youtubeEmbedUrl ("https://www.youtube.com/embed/ID")
         const FINAL_VIDEO = {
             titulo: "Compilación General — Casa Inteligente (5IM9)",
             nota: "Espacio listo para insertar la compilación final de fotos y videos.",
@@ -77,6 +92,7 @@
                 titulo: "1. Cubierta Cinética Híbrida (SCCH)",
                 extra: "ATmega328P · PMMA + Aluminio · Filtración",
                 foto: "",
+                horizontal: false,
                 resumen: "Envolvente arquitectónica móvil con modo bioclimático termorregulador y cosecha pluvial con tren de filtración multiestrato.",
                 objetivo: "Regular la ganancia calórica hacia el interior mediante lamas orientables y captar agua de lluvia con sellado hermético y filtración físico-química.",
                 componentes: "Microcontrolador ATmega328P, Puente H con MOSFETs IRF540N/IRF9540 y optoacopladores PC817, servomotores MG995, sensores YL-83 (lluvia), LM35DZ (temperatura) y LDR, perfiles de aluminio anodizado 6063-T6, lamas de PMMA, sellos EPDM y filtración (grava cuarzosa, arena sílica, carbón activado granular y calcita).",
@@ -92,6 +108,7 @@
                 titulo: "2. Puerta automática de bienvenida",
                 extra: "PIC16F887 · Sensor · LCD 16x2 · Servo",
                 foto: "",
+                horizontal: false,
                 resumen: "Acceso principal automatizado con detección de presencia, mensaje 'Hola, bienvenidos' en LCD y apertura con servomotor.",
                 objetivo: "Facilitar el ingreso a la vivienda detectando la presencia de una persona, mostrando un mensaje en pantalla LCD y accionando un mecanismo de apertura.",
                 componentes: "Microcontrolador PIC (por ejemplo PIC16F887), sensor de presencia o proximidad, pantalla LCD de 16x2 caracteres, servomotor, fuente de alimentación regulada, resistencias, cables, protoboard y maqueta de fachada.",
@@ -106,6 +123,7 @@
                 titulo: "3. Sensor de humedad para plantas",
                 extra: "PIC16F887 · Sensor humedad · LEDs",
                 foto: "assets/fotos/sensordehumedad.png",
+                horizontal: true,
                 resumen: "Monitoreo de humedad en la tierra de macetas con indicadores LED rojo y verde para orientar el riego doméstico.",
                 objetivo: "Detectar la humedad de la tierra mediante el PIC16F887 y mostrar su estado visualmente con LEDs para apoyar el cuidado de las plantas.",
                 componentes: "Microcontrolador PIC16F887, módulo sensor de humedad de tierra, LED rojo y LED verde, resistencias (220 Ω y 10 kΩ), protoboard, cables jumper y programador PICkit 3.",
@@ -120,6 +138,7 @@
                 titulo: "4. Radar de proximidad y seguridad",
                 extra: "Sensor Sharp · Servo · LCD 16x2 · Clave",
                 foto: "",
+                horizontal: false,
                 resumen: "Radar perimetral de 2.0 a 5.0 m con barrido por servomotor, tres zonas de alerta audiovisual y clave de 4 dígitos.",
                 objetivo: "Detectar objetos en un rango de 2 a 5 metros mediante triangulación óptica infrarroja con barrido angular y controlar alertas por contraseña.",
                 componentes: "Microcontrolador (ATmega328P / PIC16F877A), sensor óptico infrarrojo Sharp GP2Y0A710K0F con capacitor de 47 µF, servomotor (0° a 180°), LCD 16x2, LEDs verde/amarillo/rojo (330 Ω), buzzer con transistor 2N2222 y push-buttons.",
@@ -134,6 +153,7 @@
                 titulo: "5. Cochera automatizada",
                 extra: "Arduino UNO · HC-SR04 · Servomotor",
                 foto: "assets/fotos/cochera.jpeg",
+                horizontal: false,
                 resumen: "Barrera vehicular automática controlada con Arduino UNO y sensor ultrasónico HC-SR04 sobre maqueta de garaje.",
                 objetivo: "Automatizar la apertura y cierre de una barrera de estacionamiento al detectar la llegada de un vehículo.",
                 componentes: "Placa Arduino UNO, sensor ultrasónico HC-SR04 (Trig en D5, Echo en D6), micro servomotor (señal en D7), protoboard, cables jumper y maqueta de cartón con acoplamiento mecánico.",
@@ -148,6 +168,7 @@
                 titulo: "6. Vehículo autónomo de seguridad",
                 extra: "PIC16F887 (Ensamblador) · 4 Sensores",
                 foto: "assets/fotos/carro.png",
+                horizontal: false,
                 resumen: "Robot móvil programado en Ensamblador (MPASM) con modos patrulla/centinela, evasión y paro de emergencia ante gas o humo.",
                 objetivo: "Patrullar entornos domésticos, evadir obstáculos y fronteras metálicas, y detener los motores ante detección de gases inflamables o humo.",
                 componentes: "PIC16F887 (8 MHz, programado en Ensamblador MPASM), módulo doble puente H con 4 motorreductores DC, sensor de gas/humo serie MQ, sensor infrarrojo, sensor inductivo NPN, sensor capacitivo, buzzer y LED rojo.",
@@ -162,6 +183,7 @@
                 titulo: "7. Boiler inteligente",
                 extra: "PIC16F887 · Inductivo · Servo · LED RGB",
                 foto: "assets/fotos/boiler.jpeg",
+                horizontal: false,
                 resumen: "Prototipo demostrativo de giro automatizado de perilla con servomotor, sensor inductivo, LED RGB y tonos en bocina.",
                 objetivo: "Demostrar el accionamiento electromecánico de una perilla de encendido/apagado mediante un sensor inductivo y retroalimentación visual y sonora.",
                 componentes: "PIC16F887 (8 MHz, MPLAB X IDE y PICkit 3), sensor de proximidad inductivo NPN (RB0), servomotor (PWM 50 Hz en RD0), LED RGB (azul en RD1, rojo en RD2), bocina de 5V (RD3) y resistencias.",
@@ -176,6 +198,7 @@
                 titulo: "8. Aire acondicionado automático",
                 extra: "PIC16F887 · TMP36 · LCD 1602A · MOSFET",
                 foto: "assets/fotos/aire acondicionado.jpg",
+                horizontal: false,
                 resumen: "Regulación térmica ambiental con sensor analógico TMP36, lectura en pantalla LCD 1602A y control de ventiladores por MOSFET.",
                 objetivo: "Medir la temperatura ambiente mediante conversión analógico-digital en el PIC16F887, mostrarla en pantalla LCD y activar ventiladores según las condiciones programadas.",
                 componentes: "PIC16F887, sensor de temperatura analógico TMP36 (10 mV/°C en AN0), pantalla LCD 1602A (bus de 4 bits), MOSFET de potencia IRFZ44N, diodo 1N4007, motores ventiladores de 5V y programador PICkit 3.",
@@ -190,6 +213,7 @@
                 titulo: "9. Dispensador de croquetas",
                 extra: "PIC16F887 · Módulo RTC · LCD · Motor",
                 foto: "assets/fotos/croquetas.jpeg",
+                horizontal: false,
                 resumen: "Dispensador automático de alimento para mascotas con hasta 3 horarios programables, reloj RTC, LCD y despacho manual.",
                 objetivo: "Automatizar la alimentación de perros o gatos en horarios predefinidos mediante un módulo RTC, botones físicos y pantalla LCD.",
                 componentes: "PIC16F887, módulo de reloj de tiempo real (RTC), pantalla LCD, tres botones físicos (Alarmas/+, Hora/OK y Alimentar), motor o servomotor dispensador y fuente de alimentación.",
@@ -213,8 +237,9 @@
             modalTag.textContent = modulo.extra;
             modalTitle.textContent = modulo.titulo;
 
+            const rotateClass = modulo.horizontal ? " rotate-horizontal" : "";
             const mediaHtml = modulo.foto
-                ? `<img src="${modulo.foto}" alt="${modulo.titulo}" class="modal-img" />`
+                ? `<div class="modal-media-wrap"><img src="${encodeURI(modulo.foto)}" alt="${modulo.titulo}" class="modal-img${rotateClass}" /></div>`
                 : `<div class="modal-media-placeholder">Espacio listo para imagen del módulo: coloca tu archivo en <code>assets/fotos/</code> y escríbelo en <code>foto</code>.</div>`;
 
             const stepsHtml = modulo.funcionamiento.map(paso => `<li>${paso}</li>`).join("");
@@ -254,16 +279,19 @@
             card.tabIndex = 0;
             card.setAttribute("role", "button");
 
+            const rotateClass = modulo.horizontal ? " rotate-horizontal" : "";
             const mediaEl = modulo.foto
-                ? `<img src="${modulo.foto}" alt="${modulo.titulo}" />`
+                ? `<img src="${encodeURI(modulo.foto)}" alt="${modulo.titulo}" class="${rotateClass.trim()}" />`
                 : `<div class="card-photo-slot">Espacio para imagen (<code>foto: ""</code>)</div>`;
 
             card.innerHTML = `
-        ${mediaEl}
-        <span class="tag">${modulo.extra}</span>
-        <h3>${modulo.titulo}</h3>
-        <p>${modulo.resumen}</p>
-        <span class="card-cta">Ver funcionamiento completo →</span>
+        <div class="card-media">${mediaEl}</div>
+        <div class="card-content">
+          <span class="tag">${modulo.extra}</span>
+          <h3>${modulo.titulo}</h3>
+          <p>${modulo.resumen}</p>
+          <span class="card-cta">Ver funcionamiento completo →</span>
+        </div>
       `;
 
             card.addEventListener("click", () => openModuleDetail(modulo));
