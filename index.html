@@ -14,8 +14,8 @@
             <strong>Grupo 5IM9</strong> · Sistemas Digitales · CECyT 3 "Estanislao Ramírez Ruiz" · IPN · Ciclo 2027-1
         </div>
         <div class="logos">
-            <img src="assets/fotos/logo-ipn.png" alt="Logo IPN" onerror="this.style.display='none'" />
-            <img src="assets/fotos/logo-cecyt3.png" alt="Logo CECyT 3" onerror="this.style.display='none'" />
+            <img src="assets/fotos/logo.ipn.png" alt="Logo IPN" onerror="this.style.display='none'" />
+            <img src="assets/fotos/logo.cecyt3.png" alt="Logo CECyT 3" onerror="this.style.display='none'" />
         </div>
     </div>
 
@@ -59,13 +59,12 @@
             <strong>5IM9 · Sistemas Digitales</strong> — CECyT 3 "Estanislao Ramírez Ruiz" · IPN · Ciclo 2027-1
         </div>
         <div class="logos">
-            <img src="assets/fotos/logo-ipn.png" alt="Logo IPN" onerror="this.style.display='none'" />
-            <img src="assets/fotos/logo-cecyt3.png" alt="Logo CECyT 3" onerror="this.style.display='none'" />
+            <img src="assets/fotos/logo.ipn.png" alt="Logo IPN" onerror="this.style.display='none'" />
+            <img src="assets/fotos/logo.cecyt3.png" alt="Logo CECyT 3" onerror="this.style.display='none'" />
         </div>
     </footer>
 
     <script>
-        // Cuando tengas la compilación final, llena mp4Url (ej. "assets/videos/final.mp4") o youtubeEmbedUrl ("https://www.youtube.com/embed/ID")
         const FINAL_VIDEO = {
             titulo: "Compilación General — Casa Inteligente (5IM9)",
             nota: "Espacio listo para insertar la compilación final de fotos y videos.",
@@ -73,7 +72,6 @@
             youtubeEmbedUrl: ""
         };
 
-        // Solo pon la ruta de tu imagen en foto: "assets/fotos/..." cuando la tengas
         const MODULES = [
             {
                 titulo: "1. Cubierta Cinética Híbrida (SCCH)",
@@ -107,7 +105,7 @@
             {
                 titulo: "3. Sensor de humedad para plantas",
                 extra: "PIC16F887 · Sensor humedad · LEDs",
-                foto: "",
+                foto: "assets/fotos/sensordehumedad.png",
                 resumen: "Monitoreo de humedad en la tierra de macetas con indicadores LED rojo y verde para orientar el riego doméstico.",
                 objetivo: "Detectar la humedad de la tierra mediante el PIC16F887 y mostrar su estado visualmente con LEDs para apoyar el cuidado de las plantas.",
                 componentes: "Microcontrolador PIC16F887, módulo sensor de humedad de tierra, LED rojo y LED verde, resistencias (220 Ω y 10 kΩ), protoboard, cables jumper y programador PICkit 3.",
@@ -135,7 +133,7 @@
             {
                 titulo: "5. Cochera automatizada",
                 extra: "Arduino UNO · HC-SR04 · Servomotor",
-                foto: "",
+                foto: "assets/fotos/cochera.jpeg",
                 resumen: "Barrera vehicular automática controlada con Arduino UNO y sensor ultrasónico HC-SR04 sobre maqueta de garaje.",
                 objetivo: "Automatizar la apertura y cierre de una barrera de estacionamiento al detectar la llegada de un vehículo.",
                 componentes: "Placa Arduino UNO, sensor ultrasónico HC-SR04 (Trig en D5, Echo en D6), micro servomotor (señal en D7), protoboard, cables jumper y maqueta de cartón con acoplamiento mecánico.",
@@ -149,8 +147,8 @@
             {
                 titulo: "6. Vehículo autónomo de seguridad",
                 extra: "PIC16F887 (Ensamblador) · 4 Sensores",
-                foto: "",
-                resumen: "Robot móvil programado en Ensamblador (MPASM) con modos patrulla y centinela, evasión y paro de emergencia ante gas o humo.",
+                foto: "assets/fotos/carro.png",
+                resumen: "Robot móvil programado en Ensamblador (MPASM) con modos patrulla/centinela, evasión y paro de emergencia ante gas o humo.",
                 objetivo: "Patrullar entornos domésticos, evadir obstáculos y fronteras metálicas, y detener los motores ante detección de gases inflamables o humo.",
                 componentes: "PIC16F887 (8 MHz, programado en Ensamblador MPASM), módulo doble puente H con 4 motorreductores DC, sensor de gas/humo serie MQ, sensor infrarrojo, sensor inductivo NPN, sensor capacitivo, buzzer y LED rojo.",
                 funcionamiento: [
@@ -163,7 +161,7 @@
             {
                 titulo: "7. Boiler inteligente",
                 extra: "PIC16F887 · Inductivo · Servo · LED RGB",
-                foto: "",
+                foto: "assets/fotos/boiler.jpeg",
                 resumen: "Prototipo demostrativo de giro automatizado de perilla con servomotor, sensor inductivo, LED RGB y tonos en bocina.",
                 objetivo: "Demostrar el accionamiento electromecánico de una perilla de encendido/apagado mediante un sensor inductivo y retroalimentación visual y sonora.",
                 componentes: "PIC16F887 (8 MHz, MPLAB X IDE y PICkit 3), sensor de proximidad inductivo NPN (RB0), servomotor (PWM 50 Hz en RD0), LED RGB (azul en RD1, rojo en RD2), bocina de 5V (RD3) y resistencias.",
@@ -177,7 +175,7 @@
             {
                 titulo: "8. Aire acondicionado automático",
                 extra: "PIC16F887 · TMP36 · LCD 1602A · MOSFET",
-                foto: "",
+                foto: "assets/fotos/aire acondicionado.jpg",
                 resumen: "Regulación térmica ambiental con sensor analógico TMP36, lectura en pantalla LCD 1602A y control de ventiladores por MOSFET.",
                 objetivo: "Medir la temperatura ambiente mediante conversión analógico-digital en el PIC16F887, mostrarla en pantalla LCD y activar ventiladores según las condiciones programadas.",
                 componentes: "PIC16F887, sensor de temperatura analógico TMP36 (10 mV/°C en AN0), pantalla LCD 1602A (bus de 4 bits), MOSFET de potencia IRFZ44N, diodo 1N4007, motores ventiladores de 5V y programador PICkit 3.",
@@ -191,7 +189,7 @@
             {
                 titulo: "9. Dispensador de croquetas",
                 extra: "PIC16F887 · Módulo RTC · LCD · Motor",
-                foto: "",
+                foto: "assets/fotos/croquetas.jpeg",
                 resumen: "Dispensador automático de alimento para mascotas con hasta 3 horarios programables, reloj RTC, LCD y despacho manual.",
                 objetivo: "Automatizar la alimentación de perros o gatos en horarios predefinidos mediante un módulo RTC, botones físicos y pantalla LCD.",
                 componentes: "PIC16F887, módulo de reloj de tiempo real (RTC), pantalla LCD, tres botones físicos (Alarmas/+, Hora/OK y Alimentar), motor o servomotor dispensador y fuente de alimentación.",
