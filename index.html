@@ -28,8 +28,8 @@
         <section>
             <h2>Sistemas integrados</h2>
             <p>
-                Nueve propuestas de automatización, control, seguridad y monitoreo enfocadas en el hogar, según el
-                alcance de cada prototipo, maqueta o diseño.
+                Selecciona cualquiera de los 9 módulos para consultar su funcionamiento completo, arquitectura de
+                hardware y alcance técnico.
             </p>
             <div id="modules-container" class="grid"></div>
         </section>
@@ -39,21 +39,21 @@
             <p>Espacio reservado para la compilación general de fotos y videos de todos los proyectos.</p>
             <div id="final-video-slot" class="video-slot"></div>
         </section>
-
-        <section>
-            <h2>Material extra y bloopers</h2>
-            <p>Evidencias sin orden cronológico: avances, pruebas y compañeros distraídos con el celular.</p>
-
-            <div class="filters">
-                <button onclick="renderBloopers('todos', this)">Todo</button>
-                <button class="secondary" onclick="renderBloopers('chamba', this)">Sí trabajaron</button>
-                <button class="secondary" onclick="renderBloopers('celular', this)">Modo celular</button>
-                <button class="secondary" onclick="renderBloopers('video', this)">Videos</button>
-            </div>
-
-            <div id="bloopers-container" class="grid"></div>
-        </section>
     </main>
+
+    <!-- Modal / Vista detallada al hacer clic en cada tarjeta -->
+    <div id="detail-modal" class="modal-backdrop" onclick="closeModalOnBackdrop(event)">
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-header">
+                <div>
+                    <span id="modal-tag" class="tag"></span>
+                    <h3 id="modal-title"></h3>
+                </div>
+                <button class="secondary close-btn" onclick="closeModal()" aria-label="Cerrar">Cerrar ✕</button>
+            </div>
+            <div id="modal-body" class="modal-body"></div>
+        </div>
+    </div>
 
     <footer>
         <div>
@@ -74,88 +74,201 @@
             youtubeEmbedUrl: ""
         };
 
+        // Puedes agregar foto: "assets/fotos/nombre.jpg" en cada objeto cuando tengas la imagen
         const MODULES = [
             {
                 titulo: "1. Cubierta Cinética Híbrida (SCCH)",
-                extra: "Lamas PMMA + Aluminio + Filtración",
-                detalle: "Envolvente orientable con modos bioclimático y captación pluvial con filtración de grava, arena sílica, carbón activado y calcita."
+                extra: "ATmega328P · PMMA + Aluminio · Filtración",
+                resumen: "Envolvente arquitectónica orientable con modo bioclimático y cosecha pluvial multiestrato.",
+                foto: "",
+                objetivo: "Regular la ganancia térmica por radiación solar y captar agua de lluvia mediante una cubierta móvil con sellado hermético.",
+                componentes: "Microcontrolador ATmega328P, Puente H con MOSFETs IRF540N/IRF9540 y optoacopladores PC817, servomotores MG995, sensores YL-83 (lluvia), LM35DZ (temperatura) y LDR, estructura de aluminio anodizado 6063-T6 con lamas de PMMA y sellos EPDM.",
+                funcionamiento: [
+                    "En modo bioclimático, ajusta el ángulo de inclinación de las lamas según la irradiancia solar y temperatura para dar sombra y favorecer la ventilación.",
+                    "Ante lluvia, una interrupción por hardware (ISR) cierra las lamas en plano horizontal (<150 ms) para sellar la cubierta.",
+                    "Canaliza el agua captada hacia un tren de filtración de grava cuarzosa, arena sílica, carbón activado granular y calcita para usos secundarios."
+                ],
+                alcance: "Arquitectura de diseño integrador y prototipo funcional con enlace de telemetría hacia Gemelo Digital."
             },
             {
                 titulo: "2. Puerta automática de bienvenida",
-                extra: "PIC + Sensor + LCD 16x2 + Servo",
-                detalle: "Detecta presencia, muestra 'Hola, bienvenidos' en pantalla y acciona un servomotor para abrir y cerrar la puerta."
+                extra: "PIC16F887 · Sensor · LCD 16x2 · Servo",
+                resumen: "Acceso principal automatizado con detección de presencia, mensaje en LCD y apertura por servomotor.",
+                foto: "",
+                objetivo: "Automatizar la entrada de la vivienda detectando la llegada de una persona, mostrando un mensaje de bienvenida y accionando la puerta.",
+                componentes: "Microcontrolador PIC16F887, sensor de presencia/proximidad, pantalla LCD alfanumérica de 16x2, servomotor, fuente regulada y maqueta de fachada.",
+                funcionamiento: [
+                    "El PIC mantiene lectura continua sobre la entrada del sensor mientras la puerta permanece cerrada.",
+                    "Al detectar una persona, despliega en la LCD el mensaje 'Hola, bienvenidos' y envía pulsos PWM al servomotor para abrir la puerta.",
+                    "Tras un tiempo programado de espera, el servomotor regresa a su posición inicial cerrando el acceso."
+                ],
+                alcance: "Prototipo en maqueta de fachada con secuencia completa de detección, mensaje, apertura y cierre."
             },
             {
                 titulo: "3. Sensor de humedad para plantas",
-                extra: "PIC16F887 + Sensor humedad + LEDs",
-                detalle: "Indica mediante LEDs rojo y verde la condición de humedad de la tierra para apoyar el riego sin bomba automática."
+                extra: "PIC16F887 · Sensor humedad · LEDs",
+                resumen: "Monitoreo de humedad en sustrato con señalización visual para apoyar el riego doméstico.",
+                foto: "",
+                objetivo: "Detectar la condición de humedad de la tierra en macetas y comunicarla visualmente para evitar riegos insuficientes o excesivos.",
+                componentes: "Microcontrolador PIC16F887, módulo sensor de humedad de suelo, LED rojo y LED verde, resistencias de 220 Ω y 10 kΩ, protoboard y programador PICkit 3.",
+                funcionamiento: [
+                    "La sonda se inserta en la tierra de la maceta y entrega una señal eléctrica proporcional a la humedad.",
+                    "El PIC16F887 procesa la entrada y conmuta los indicadores LED rojo y verde según los umbrales calibrados.",
+                    "Orienta al usuario sobre cuándo revisar o regar la planta."
+                ],
+                alcance: "Prototipo electrónico informativo en protoboard; no incluye bomba ni electroválvula de riego automático."
             },
             {
                 titulo: "4. Radar de proximidad y seguridad",
-                extra: "Sensor Sharp + Servo + LCD + Clave",
-                detalle: "Barrido angular de 2 a 5 m, alertas por zonas con LEDs y buzzer, y desactivación por clave de 4 dígitos en zona crítica."
+                extra: "Sensor Sharp · Servo · LCD 16x2 · Clave",
+                resumen: "Barrido perimetral de 2 a 5 m con tres zonas de alerta audiovisual y desactivación por contraseña.",
+                foto: "",
+                objetivo: "Detectar objetos entre 2.0 y 5.0 metros mediante barrido angular y gestionar alertas escalonadas con bloqueo por contraseña.",
+                componentes: "Microcontrolador (ATmega328P / PIC16F877A), sensor óptico infrarrojo Sharp GP2Y0A710K0F, servomotor de barrido (0° a 180°), LCD 16x2, LEDs (verde, amarillo, rojo), buzzer con transistor 2N2222 y teclado push-button.",
+                funcionamiento: [
+                    "El servomotor gira el sensor óptico Sharp mientras el ADC promedia lecturas y linealiza la curva voltaje-distancia.",
+                    "Zona despejada (>3.5 m): LED verde y barrido continuo. Zona precaución (2.5–3.5 m): LED amarillo y pitido intermitente.",
+                    "Zona crítica (2.0–2.5 m): detiene el barrido en el ángulo detectado, enciende LED rojo con alarma continua y exige una clave de 4 dígitos para restablecer."
+                ],
+                alcance: "Prototipo funcional de vigilancia perimetral con telemetría en tiempo real en pantalla LCD."
             },
             {
                 titulo: "5. Cochera automatizada",
-                extra: "Arduino UNO + HC-SR04 + Servo",
-                detalle: "Mide distancia por ultrasonido para levantar la barrera al acercarse un vehículo y bajarla tras el tiempo configurado."
+                extra: "Arduino UNO · HC-SR04 · Servomotor",
+                resumen: "Barrera vehicular automática activada por medición ultrasónica de proximidad.",
+                foto: "",
+                objetivo: "Controlar la apertura y cierre de la entrada de un garaje al detectar la aproximación de un vehículo.",
+                componentes: "Placa Arduino UNO, sensor ultrasónico HC-SR04 (Trig D5, Echo D6), micro servomotor (D7), protoboard y maqueta de estacionamiento.",
+                funcionamiento: [
+                    "El sensor HC-SR04 emite pulsos ultrasónicos y mide el tiempo de retorno del eco para calcular la distancia.",
+                    "Cuando un vehículo se acerca por debajo del umbral configurado, Arduino envía PWM al servomotor para girar 90° y levantar la barrera.",
+                    "Después de un retardo aproximado de 3 segundos, regresa el servo a 0° para cerrar el acceso."
+                ],
+                alcance: "Maqueta funcional automatizada de control de acceso vehicular."
             },
             {
                 titulo: "6. Vehículo autónomo de seguridad",
-                extra: "PIC16F887 (Ensamblador) + Sensores",
-                detalle: "Modos patrulla y centinela mediante sensor capacitivo, evasión de obstáculos/metal y paro de emergencia ante gas/humo."
+                extra: "PIC16F887 (Ensamblador) · 4 Sensores",
+                resumen: "Robot móvil en lenguaje ensamblador con modos patrulla/centinela, evasión y paro ante gas o humo.",
+                foto: "",
+                objetivo: "Patrullar áreas domésticas, evadir obstáculos y ejecutar protocolos inmediatos ante fugas de gas o humo.",
+                componentes: "PIC16F887 programado en Ensamblador (MPASM), doble puente H con 4 motorreductores DC, sensor de gas/humo serie MQ, sensor infrarrojo, sensor inductivo NPN, sensor capacitivo, buzzer y LED rojo.",
+                funcionamiento: [
+                    "Sensor capacitivo oculto en el chasis alterna entre Modo Patrulla (1 pitido) y Modo Centinela (2 pitidos).",
+                    "En Patrulla evade obstáculos con el sensor IR y retrocede si el sensor inductivo detecta fronteras metálicas en el piso; en Centinela vigila fijo y alerta movimiento.",
+                    "Si el sensor MQ detecta gas o humo, dispara la interrupción externa (RB0/INT) que frena los 4 motores al instante y bloquea el sistema con alarma continua."
+                ],
+                alcance: "Prototipo robótico autónomo de bajo nivel sin pantalla para optimizar respuesta determinista."
             },
             {
                 titulo: "7. Boiler inteligente",
-                extra: "PIC16F887 + Inductivo + Servo + RGB",
-                detalle: "Demostración del giro de perilla con servomotor e indicadores RGB y de audio (sin gas ni flama real)."
+                extra: "PIC16F887 · Inductivo · Servo · LED RGB",
+                resumen: "Accionamiento electromecánico sin contacto de perilla con confirmación luminosa y sonora.",
+                foto: "",
+                objetivo: "Automatizar el giro de encendido y apagado de una perilla mediante detección inductiva y retroalimentación audiovisual.",
+                componentes: "PIC16F887, sensor de proximidad inductivo NPN, servomotor (PWM 50 Hz), LED RGB (canales azul y rojo), bocina de 5V y programador PICkit 3.",
+                funcionamiento: [
+                    "Inicia en estado de reposo (Idle) con la perilla cerrada (0°) y el LED RGB en color azul.",
+                    "Al activar el sensor inductivo, conmuta el LED a rojo, emite un tono ascendente y gira el servomotor a posición de encendido.",
+                    "Un segundo disparo emite un tono descendente, regresa la perilla a 0° y restablece el indicador azul."
+                ],
+                alcance: "Prototipo estrictamente demostrativo de control electromecánico; no opera con gas, flama ni calentamiento real de agua."
             },
             {
                 titulo: "8. Aire acondicionado automático",
-                extra: "PIC16F887 + TMP36 + LCD + MOSFET",
-                detalle: "Monitorea temperatura con TMP36, muestra lecturas en LCD 1602A y controla ventiladores con MOSFET."
+                extra: "PIC16F887 · TMP36 · LCD 1602A · MOSFET",
+                resumen: "Medición analógica de temperatura ambiental con despliegue digital y control de ventilación.",
+                foto: "",
+                objetivo: "Supervisar la temperatura del ambiente mediante conversión ADC y activar ventiladores de enfriamiento al superar el umbral.",
+                componentes: "PIC16F887, sensor analógico de temperatura TMP36 (10 mV/°C), pantalla LCD 1602A (bus de 4 bits), MOSFET de potencia IRFZ44N, diodo 1N4007 y motores ventiladores de 5V.",
+                funcionamiento: [
+                    "El sensor TMP36 entrega un voltaje lineal proporcional a la temperatura hacia el canal analógico AN0 del PIC.",
+                    "El programa convierte la lectura digital de 10 bits a grados Celsius y la despliega en tiempo real en la pantalla LCD.",
+                    "Al alcanzar el límite superior configurado, activa el MOSFET IRFZ44N para encender los ventiladores hasta que la temperatura descienda al rango deseado."
+                ],
+                alcance: "Prototipo de regulación térmica por ventilación forzada (no emplea ciclo frigorífico por compresión)."
             },
             {
                 titulo: "9. Dispensador de croquetas",
-                extra: "PIC16F887 + RTC + LCD + Motor/Servo",
-                detalle: "Programa hasta 3 horarios de alimentación mediante RTC y botones, además de dispensado manual."
-            }
-        ];
-
-        const BLOOPERS = [
-            {
-                tipo: "chamba",
-                etiqueta: "Modo chamba",
-                titulo: "Armando y probando circuitos",
-                nota: "Pruebas de sensores, conexiones y ajustes en el proyecto.",
-                foto: "assets/fotos/ejemplo1.jpg",
-                video: ""
-            },
-            {
-                tipo: "celular",
-                etiqueta: "Modo celular",
-                titulo: "Supervisión desde el teléfono",
-                nota: "Revisando 'diagramas' mientras el resto arma el circuito.",
-                foto: "assets/fotos/ejemplo2.jpg",
-                video: ""
-            },
-            {
-                tipo: "video",
-                etiqueta: "Video",
-                titulo: "Clip extra del equipo",
-                nota: "Momentos de pruebas o bloopers del desarrollo.",
+                extra: "PIC16F887 · Módulo RTC · LCD · Motor",
+                resumen: "Alimentador automático para mascotas con hasta 3 horarios programables y botón de despacho manual.",
                 foto: "",
-                video: "assets/videos/ejemplo1.mp4"
+                objetivo: "Suministrar alimento de forma puntual en horarios predefinidos o bajo demanda manual mediante reloj en tiempo real.",
+                componentes: "PIC16F887, módulo reloj de tiempo real (RTC), pantalla LCD 16x2, tres botones físicos (Alarmas/+, Hora/OK y Alimentar) y motor/servomotor dispensador.",
+                funcionamiento: [
+                    "El PIC consulta continuamente la hora exacta del módulo RTC y la muestra en la pantalla LCD.",
+                    "Con los botones verdes el usuario configura y guarda hasta 3 horarios diarios de alimentación.",
+                    "Al coincidir la hora actual con una alarma —o al pulsar el botón rojo de alimentación manual— activa el mecanismo dispensador."
+                ],
+                alcance: "Prototipo funcional de automatización doméstica para rutinas de alimentación de mascotas."
             }
         ];
 
-        document.getElementById("modules-container").innerHTML = MODULES.map(m => `
-      <article class="card">
-        <span class="tag">${m.extra}</span>
-        <h3>${m.titulo}</h3>
-        <p>${m.detalle}</p>
-      </article>
-    `).join("");
+        document.getElementById("modules-container").innerHTML = MODULES.map((m, index) => {
+            const imgHtml = m.foto ? `<img src="${m.foto}" alt="${m.titulo}" />` : "";
+            return `
+        <article class="card clickable-card" role="button" tabindex="0" onclick="openModuleDetail(${index})" onkeydown="if(event.key==='Enter'||event.key===' ')openModuleDetail(${index})">
+          ${imgHtml}
+          <span class="tag">${m.extra}</span>
+          <h3>${m.titulo}</h3>
+          <p>${m.resumen}</p>
+          <span class="card-cta">Ver funcionamiento completo →</span>
+        </article>
+      `;
+        }).join("");
+
+        const modal = document.getElementById("detail-modal");
+        const modalTitle = document.getElementById("modal-title");
+        const modalTag = document.getElementById("modal-tag");
+        const modalBody = document.getElementById("modal-body");
+
+        function openModuleDetail(index) {
+            const m = MODULES[index];
+            modalTag.textContent = m.extra;
+            modalTitle.textContent = m.titulo;
+
+            const mediaHtml = m.foto
+                ? `<img src="${m.foto}" alt="${m.titulo}" class="modal-img" />`
+                : `<div class="modal-media-placeholder">Espacio listo para foto o diagrama del módulo (<code>foto: "assets/fotos/..."</code>)</div>`;
+
+            const stepsHtml = m.funcionamiento.map(step => `<li>${step}</li>`).join("");
+
+            modalBody.innerHTML = `
+        ${mediaHtml}
+        <div class="detail-block">
+          <h4>Objetivo del sistema</h4>
+          <p>${m.objetivo}</p>
+        </div>
+        <div class="detail-block">
+          <h4>Componentes y arquitectura</h4>
+          <p>${m.componentes}</p>
+        </div>
+        <div class="detail-block">
+          <h4>¿Cómo funciona?</h4>
+          <ol>${stepsHtml}</ol>
+        </div>
+        <div class="detail-block detail-scope">
+          <h4>Alcance del prototipo</h4>
+          <p>${m.alcance}</p>
+        </div>
+      `;
+
+            modal.classList.add("open");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() {
+            modal.classList.remove("open");
+            document.body.style.overflow = "";
+        }
+
+        function closeModalOnBackdrop(event) {
+            if (event.target === modal) closeModal();
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+        });
 
         const videoSlot = document.getElementById("final-video-slot");
         if (FINAL_VIDEO.youtubeEmbedUrl) {
@@ -180,35 +293,6 @@
         <p>${FINAL_VIDEO.nota}</p>
       `;
         }
-
-        const bloopersEl = document.getElementById("bloopers-container");
-        function renderBloopers(filtro, btn) {
-            document.querySelectorAll(".filters button").forEach(b => b.classList.add("secondary"));
-            if (btn) btn.classList.remove("secondary");
-
-            const items = filtro === "todos"
-                ? BLOOPERS
-                : BLOOPERS.filter(item => item.tipo === filtro);
-
-            bloopersEl.innerHTML = items.map(item => {
-                const media = item.video
-                    ? `<video src="${item.video}" controls></video>`
-                    : item.foto
-                        ? `<img src="${item.foto}" alt="${item.titulo}" />`
-                        : "";
-
-                return `
-          <article class="card">
-            <span class="tag">${item.etiqueta}</span>
-            ${media}
-            <h3>${item.titulo}</h3>
-            <p>${item.nota}</p>
-          </article>
-        `;
-            }).join("");
-        }
-
-        renderBloopers("todos");
     </script>
 </body>
 
