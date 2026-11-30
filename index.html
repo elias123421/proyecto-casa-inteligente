@@ -14,15 +14,29 @@
             line-height: 1.5;
         }
 
-        .topbar {
+        .topbar,
+        footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
             gap: 1rem;
             padding: 0.75rem 1.5rem;
             background: #141821;
-            border-bottom: 1px solid #2b3344;
+            border-color: #2b3344;
+            border-style: solid;
+            border-width: 0;
             font-size: 0.9rem;
+        }
+
+        .topbar {
+            border-bottom-width: 1px;
+        }
+
+        footer {
+            margin-top: 3rem;
+            padding: 1.25rem 1.5rem;
+            border-top-width: 1px;
         }
 
         .logos {
@@ -45,7 +59,7 @@
         }
 
         main {
-            max-width: 960px;
+            max-width: 980px;
             margin: 0 auto;
             padding: 2rem 1.5rem;
         }
@@ -58,7 +72,7 @@
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
             gap: 1rem;
             margin-top: 1rem;
         }
@@ -71,11 +85,17 @@
         }
 
         .card img,
-        .card video {
+        .card video,
+        .video-slot video,
+        .video-slot iframe {
             width: 100%;
             border-radius: 6px;
-            margin-bottom: 0.75rem;
             background: #0d0f14;
+        }
+
+        .card img,
+        .card video {
+            margin-bottom: 0.75rem;
         }
 
         .tag {
@@ -86,6 +106,23 @@
             padding: 0.2rem 0.5rem;
             border-radius: 4px;
             margin-bottom: 0.5rem;
+        }
+
+        .video-slot {
+            background: #1a1f29;
+            border: 1px dashed #475569;
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .placeholder-box {
+            padding: 2rem 1rem;
+            background: #111318;
+            border-radius: 6px;
+            color: #9ca3af;
+            margin-bottom: 0.75rem;
         }
 
         .filters {
@@ -107,26 +144,13 @@
         button.secondary {
             background: #2b3344;
         }
-
-        footer {
-            margin-top: 3rem;
-            padding: 1.25rem 1.5rem;
-            background: #141821;
-            border-top: 1px solid #2b3344;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-            font-size: 0.9rem;
-        }
     </style>
 </head>
 
 <body>
     <div class="topbar">
         <div>
-            <strong>Grupo 5IM9</strong> · Sistemas Digitales · CECyT 3 "Estanislao Ramírez Ruiz" · IPN
+            <strong>Grupo 5IM9</strong> · Sistemas Digitales · CECyT 3 "Estanislao Ramírez Ruiz" · IPN · Ciclo 2027-1
         </div>
         <div class="logos">
             <img src="assets/fotos/logo-ipn.png" alt="Logo IPN" onerror="this.style.display='none'" />
@@ -136,22 +160,28 @@
 
     <header>
         <h1>Casa Inteligente</h1>
-        <p>Proyecto Aula — Integración de módulos, pruebas y evidencias del equipo</p>
+        <p>Proyecto Aula — Integración de 9 sistemas electrónicos y digitales para el hogar</p>
     </header>
 
     <main>
         <section>
-            <h2>¿Qué hicimos?</h2>
+            <h2>Proyectos integrados en la Casa Inteligente</h2>
             <p>
-                Reunimos varios proyectos individuales dentro de una maqueta o prototipo de casa inteligente.
-                Aquí mostramos los módulos principales que funcionan en conjunto.
+                Cada sistema capta señales, las procesa y activa indicadores o actuadores según su alcance como
+                prototipo, maqueta o diseño demostrativo.
             </p>
             <div id="modules-container" class="grid"></div>
         </section>
 
         <section>
+            <h2>Video recopilación final</h2>
+            <p>Espacio reservado para la compilación final de fotos y videos de todos los proyectos.</p>
+            <div id="final-video-slot" class="video-slot"></div>
+        </section>
+
+        <section>
             <h2>Material extra y bloopers</h2>
-            <p>Fotos y videos sin orden cronológico: avances, fallas y compañeros distraídos con el celular.</p>
+            <p>Evidencias sin orden cronológico: avances, pruebas y compañeros distraídos con el celular.</p>
 
             <div class="filters">
                 <button onclick="renderBloopers('todos', this)">Todo</button>
@@ -166,7 +196,7 @@
 
     <footer>
         <div>
-            <strong>5IM9 · Sistemas Digitales</strong> — CECyT 3 · Instituto Politécnico Nacional (IPN)
+            <strong>5IM9 · Sistemas Digitales</strong> — CECyT 3 "Estanislao Ramírez Ruiz" · IPN · Ciclo 2027-1
         </div>
         <div class="logos">
             <img src="assets/fotos/logo-ipn.png" alt="Logo IPN" onerror="this.style.display='none'" />
@@ -175,21 +205,60 @@
     </footer>
 
     <script>
+        // Cambia aquí cuando tengas lista tu compilación final mañana:
+        // Usa un archivo local (ej. "assets/videos/recopilacion-final.mp4") o un embed de YouTube ("https://www.youtube.com/embed/ID")
+        const FINAL_VIDEO = {
+            titulo: "Compilación General del Proyecto Aula — 5IM9",
+            nota: "Se agregará mañana por la noche tras reunir todas las fotos y videos.",
+            mp4Url: "",
+            youtubeEmbedUrl: ""
+        };
+
         const MODULES = [
             {
-                titulo: "Iluminación y control",
-                detalle: "Control de luces y cargas dentro de la casa.",
-                extra: "Sensores / actuadores usados"
+                titulo: "1. Cubierta Cinética Híbrida (SCCH)",
+                extra: "Lamas PMMA + Aluminio + Filtración",
+                detalle: "Diseño de envolvente con modos bioclimático y de captación pluvial con filtración multiestrato (grava, arena sílica, carbón activado y calcita)."
             },
             {
-                titulo: "Seguridad y alertas",
-                detalle: "Detección o avisos en accesos y zonas clave.",
-                extra: "Pruebas y calibración"
+                titulo: "2. Puerta automática de bienvenida",
+                extra: "PIC + Sensor + LCD 16x2 + Servo",
+                detalle: "Detecta presencia en el acceso, muestra 'Hola, bienvenidos' en la LCD y acciona un servomotor para abrir y cerrar la puerta."
             },
             {
-                titulo: "Automatización general",
-                detalle: "Integración de los módulos para funcionar juntos.",
-                extra: "Fuente y cableado"
+                titulo: "3. Sensor de humedad para plantas",
+                extra: "PIC16F887 + Sensor humedad + LEDs",
+                detalle: "Monitorea la humedad de la tierra y avisa mediante LEDs rojo y verde cuándo revisar o regar (sin bomba automática)."
+            },
+            {
+                titulo: "4. Radar de proximidad y seguridad",
+                extra: "Sensor Sharp + Servo + LCD + Clave",
+                detalle: "Realiza barrido angular (2 a 5 m), clasifica zonas de alerta con LEDs/buzzer y solicita contraseña de 4 dígitos en zona crítica."
+            },
+            {
+                titulo: "5. Cochera automatizada",
+                extra: "Arduino UNO + HC-SR04 + Servo",
+                detalle: "Mide distancia por ultrasonido para levantar la barrera de la maqueta al acercarse un vehículo y cerrarla tras un tiempo."
+            },
+            {
+                titulo: "6. Vehículo autónomo de seguridad",
+                extra: "PIC16F887 (Ensamblador) + Sensores",
+                detalle: "Alterna entre modos patrulla y centinela con sensor capacitivo, evade obstáculos/metal y dispara alerta por interrupción ante gas/humo."
+            },
+            {
+                titulo: "7. Boiler inteligente",
+                extra: "PIC16F887 + Inductivo + Servo + RGB",
+                detalle: "Prototipo demostrativo que gira la perilla con servomotor e indica estado con LED RGB y bocina (sin gas ni flama real)."
+            },
+            {
+                titulo: "8. Aire acondicionado automático",
+                extra: "PIC16F887 + TMP36 + LCD + MOSFET",
+                detalle: "Lee temperatura analógica, la muestra en LCD 1602A y controla ventiladores mediante MOSFET según las condiciones programadas."
+            },
+            {
+                titulo: "9. Dispensador de croquetas",
+                extra: "PIC16F887 + RTC + LCD + Motor/Servo",
+                detalle: "Permite programar hasta 3 horarios de comida y activar dispensado manual mediante botones físicos."
             }
         ];
 
@@ -197,33 +266,30 @@
             {
                 tipo: "chamba",
                 etiqueta: "Modo chamba",
-                titulo: "Armando el cableado",
-                nota: "Aquí sí estábamos conectando cosas sin que hiciera corto.",
+                titulo: "Armando y probando circuitos",
+                nota: "Montajes en protoboard, sensores y pruebas antes de la entrega.",
                 foto: "assets/fotos/ejemplo1.jpg",
                 video: ""
             },
             {
                 tipo: "celular",
-                etiqueta: "Evidencia",
-                titulo: "Supervisando desde TikTok",
-                nota: "El avance del proyecto iba 100% mental.",
+                etiqueta: "Modo celular",
+                titulo: "Supervisión de alto nivel",
+                nota: "Revisando 'esquemas técnicos' en el teléfono mientras otros conectan.",
                 foto: "assets/fotos/ejemplo2.jpg",
                 video: ""
             },
             {
                 tipo: "video",
                 etiqueta: "Video",
-                titulo: "Prueba en vivo",
-                nota: "Video corto de las pruebas o del relajo en el salón.",
+                titulo: "Clip extra del equipo",
+                nota: "Pruebas, fallas o momentos random del desarrollo.",
                 foto: "",
                 video: "assets/videos/ejemplo1.mp4"
             }
         ];
 
-        const modulesEl = document.getElementById("modules-container");
-        const bloopersEl = document.getElementById("bloopers-container");
-
-        modulesEl.innerHTML = MODULES.map(m => `
+        document.getElementById("modules-container").innerHTML = MODULES.map(m => `
       <article class="card">
         <span class="tag">${m.extra}</span>
         <h3>${m.titulo}</h3>
@@ -231,6 +297,31 @@
       </article>
     `).join("");
 
+        const videoSlot = document.getElementById("final-video-slot");
+        if (FINAL_VIDEO.youtubeEmbedUrl) {
+            videoSlot.innerHTML = `
+        <iframe src="${FINAL_VIDEO.youtubeEmbedUrl}" height="380" allowfullscreen></iframe>
+        <h3>${FINAL_VIDEO.titulo}</h3>
+        <p>${FINAL_VIDEO.nota}</p>
+      `;
+        } else if (FINAL_VIDEO.mp4Url) {
+            videoSlot.innerHTML = `
+        <video src="${FINAL_VIDEO.mp4Url}" controls></video>
+        <h3>${FINAL_VIDEO.titulo}</h3>
+        <p>${FINAL_VIDEO.nota}</p>
+      `;
+        } else {
+            videoSlot.innerHTML = `
+        <div class="placeholder-box">
+          <strong>Espacio reservado para video final</strong><br />
+          Listo para insertar tu compilación mañana por la noche.
+        </div>
+        <h3>${FINAL_VIDEO.titulo}</h3>
+        <p>${FINAL_VIDEO.nota}</p>
+      `;
+        }
+
+        const bloopersEl = document.getElementById("bloopers-container");
         function renderBloopers(filtro, btn) {
             document.querySelectorAll(".filters button").forEach(b => b.classList.add("secondary"));
             if (btn) btn.classList.remove("secondary");
