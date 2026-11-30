@@ -5,146 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Casa Inteligente | 5IM9 - CECyT 3 IPN</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #111318;
-            color: #f3f4f6;
-            line-height: 1.5;
-        }
-
-        .topbar,
-        footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-            padding: 0.75rem 1.5rem;
-            background: #141821;
-            border-color: #2b3344;
-            border-style: solid;
-            border-width: 0;
-            font-size: 0.9rem;
-        }
-
-        .topbar {
-            border-bottom-width: 1px;
-        }
-
-        footer {
-            margin-top: 3rem;
-            padding: 1.25rem 1.5rem;
-            border-top-width: 1px;
-        }
-
-        .logos {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .logos img {
-            height: 36px;
-            width: auto;
-            object-fit: contain;
-        }
-
-        header {
-            padding: 2rem 1.5rem;
-            text-align: center;
-            background: #1a1f29;
-            border-bottom: 1px solid #2b3344;
-        }
-
-        main {
-            max-width: 980px;
-            margin: 0 auto;
-            padding: 2rem 1.5rem;
-        }
-
-        h2 {
-            margin-top: 2.5rem;
-            border-bottom: 1px solid #2b3344;
-            padding-bottom: 0.4rem;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-
-        .card {
-            background: #1a1f29;
-            border: 1px solid #2b3344;
-            border-radius: 8px;
-            padding: 1rem;
-        }
-
-        .card img,
-        .card video,
-        .video-slot video,
-        .video-slot iframe {
-            width: 100%;
-            border-radius: 6px;
-            background: #0d0f14;
-        }
-
-        .card img,
-        .card video {
-            margin-bottom: 0.75rem;
-        }
-
-        .tag {
-            display: inline-block;
-            font-size: 0.8rem;
-            background: #283548;
-            color: #93c5fd;
-            padding: 0.2rem 0.5rem;
-            border-radius: 4px;
-            margin-bottom: 0.5rem;
-        }
-
-        .video-slot {
-            background: #1a1f29;
-            border: 1px dashed #475569;
-            border-radius: 8px;
-            padding: 1.25rem;
-            margin-top: 1rem;
-            text-align: center;
-        }
-
-        .placeholder-box {
-            padding: 2rem 1rem;
-            background: #111318;
-            border-radius: 6px;
-            color: #9ca3af;
-            margin-bottom: 0.75rem;
-        }
-
-        .filters {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-            margin-top: 1rem;
-        }
-
-        button {
-            background: #2563eb;
-            color: white;
-            border: none;
-            padding: 0.5rem 0.9rem;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        button.secondary {
-            background: #2b3344;
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
@@ -165,17 +26,17 @@
 
     <main>
         <section>
-            <h2>Proyectos integrados en la Casa Inteligente</h2>
+            <h2>Sistemas integrados</h2>
             <p>
-                Cada sistema capta señales, las procesa y activa indicadores o actuadores según su alcance como
-                prototipo, maqueta o diseño demostrativo.
+                Nueve propuestas de automatización, control, seguridad y monitoreo enfocadas en el hogar, según el
+                alcance de cada prototipo, maqueta o diseño.
             </p>
             <div id="modules-container" class="grid"></div>
         </section>
 
         <section>
             <h2>Video recopilación final</h2>
-            <p>Espacio reservado para la compilación final de fotos y videos de todos los proyectos.</p>
+            <p>Espacio reservado para la compilación general de fotos y videos de todos los proyectos.</p>
             <div id="final-video-slot" class="video-slot"></div>
         </section>
 
@@ -205,11 +66,10 @@
     </footer>
 
     <script>
-        // Cambia aquí cuando tengas lista tu compilación final mañana:
-        // Usa un archivo local (ej. "assets/videos/recopilacion-final.mp4") o un embed de YouTube ("https://www.youtube.com/embed/ID")
+        // Cuando tengas la compilación final, llena mp4Url (ej. "assets/videos/final.mp4") o youtubeEmbedUrl ("https://www.youtube.com/embed/ID")
         const FINAL_VIDEO = {
-            titulo: "Compilación General del Proyecto Aula — 5IM9",
-            nota: "Se agregará mañana por la noche tras reunir todas las fotos y videos.",
+            titulo: "Compilación General — Casa Inteligente (5IM9)",
+            nota: "Pendiente de integrar con la recopilación final de fotos y videos.",
             mp4Url: "",
             youtubeEmbedUrl: ""
         };
@@ -218,47 +78,47 @@
             {
                 titulo: "1. Cubierta Cinética Híbrida (SCCH)",
                 extra: "Lamas PMMA + Aluminio + Filtración",
-                detalle: "Diseño de envolvente con modos bioclimático y de captación pluvial con filtración multiestrato (grava, arena sílica, carbón activado y calcita)."
+                detalle: "Envolvente orientable con modos bioclimático y captación pluvial con filtración de grava, arena sílica, carbón activado y calcita."
             },
             {
                 titulo: "2. Puerta automática de bienvenida",
                 extra: "PIC + Sensor + LCD 16x2 + Servo",
-                detalle: "Detecta presencia en el acceso, muestra 'Hola, bienvenidos' en la LCD y acciona un servomotor para abrir y cerrar la puerta."
+                detalle: "Detecta presencia, muestra 'Hola, bienvenidos' en pantalla y acciona un servomotor para abrir y cerrar la puerta."
             },
             {
                 titulo: "3. Sensor de humedad para plantas",
                 extra: "PIC16F887 + Sensor humedad + LEDs",
-                detalle: "Monitorea la humedad de la tierra y avisa mediante LEDs rojo y verde cuándo revisar o regar (sin bomba automática)."
+                detalle: "Indica mediante LEDs rojo y verde la condición de humedad de la tierra para apoyar el riego sin bomba automática."
             },
             {
                 titulo: "4. Radar de proximidad y seguridad",
                 extra: "Sensor Sharp + Servo + LCD + Clave",
-                detalle: "Realiza barrido angular (2 a 5 m), clasifica zonas de alerta con LEDs/buzzer y solicita contraseña de 4 dígitos en zona crítica."
+                detalle: "Barrido angular de 2 a 5 m, alertas por zonas con LEDs y buzzer, y desactivación por clave de 4 dígitos en zona crítica."
             },
             {
                 titulo: "5. Cochera automatizada",
                 extra: "Arduino UNO + HC-SR04 + Servo",
-                detalle: "Mide distancia por ultrasonido para levantar la barrera de la maqueta al acercarse un vehículo y cerrarla tras un tiempo."
+                detalle: "Mide distancia por ultrasonido para levantar la barrera al acercarse un vehículo y bajarla tras el tiempo configurado."
             },
             {
                 titulo: "6. Vehículo autónomo de seguridad",
                 extra: "PIC16F887 (Ensamblador) + Sensores",
-                detalle: "Alterna entre modos patrulla y centinela con sensor capacitivo, evade obstáculos/metal y dispara alerta por interrupción ante gas/humo."
+                detalle: "Modos patrulla y centinela mediante sensor capacitivo, evasión de obstáculos/metal y paro de emergencia ante gas/humo."
             },
             {
                 titulo: "7. Boiler inteligente",
                 extra: "PIC16F887 + Inductivo + Servo + RGB",
-                detalle: "Prototipo demostrativo que gira la perilla con servomotor e indica estado con LED RGB y bocina (sin gas ni flama real)."
+                detalle: "Demostración del giro de perilla con servomotor e indicadores RGB y de audio (sin gas ni flama real)."
             },
             {
                 titulo: "8. Aire acondicionado automático",
                 extra: "PIC16F887 + TMP36 + LCD + MOSFET",
-                detalle: "Lee temperatura analógica, la muestra en LCD 1602A y controla ventiladores mediante MOSFET según las condiciones programadas."
+                detalle: "Monitorea temperatura con TMP36, muestra lecturas en LCD 1602A y controla ventiladores con MOSFET."
             },
             {
                 titulo: "9. Dispensador de croquetas",
                 extra: "PIC16F887 + RTC + LCD + Motor/Servo",
-                detalle: "Permite programar hasta 3 horarios de comida y activar dispensado manual mediante botones físicos."
+                detalle: "Programa hasta 3 horarios de alimentación mediante RTC y botones, además de dispensado manual."
             }
         ];
 
@@ -267,15 +127,15 @@
                 tipo: "chamba",
                 etiqueta: "Modo chamba",
                 titulo: "Armando y probando circuitos",
-                nota: "Montajes en protoboard, sensores y pruebas antes de la entrega.",
+                nota: "Pruebas de sensores, conexiones y ajustes en el proyecto.",
                 foto: "assets/fotos/ejemplo1.jpg",
                 video: ""
             },
             {
                 tipo: "celular",
                 etiqueta: "Modo celular",
-                titulo: "Supervisión de alto nivel",
-                nota: "Revisando 'esquemas técnicos' en el teléfono mientras otros conectan.",
+                titulo: "Supervisión desde el teléfono",
+                nota: "Revisando 'diagramas' mientras el resto arma el circuito.",
                 foto: "assets/fotos/ejemplo2.jpg",
                 video: ""
             },
@@ -283,7 +143,7 @@
                 tipo: "video",
                 etiqueta: "Video",
                 titulo: "Clip extra del equipo",
-                nota: "Pruebas, fallas o momentos random del desarrollo.",
+                nota: "Momentos de pruebas o bloopers del desarrollo.",
                 foto: "",
                 video: "assets/videos/ejemplo1.mp4"
             }
@@ -314,7 +174,7 @@
             videoSlot.innerHTML = `
         <div class="placeholder-box">
           <strong>Espacio reservado para video final</strong><br />
-          Listo para insertar tu compilación mañana por la noche.
+          Listo para agregar tu compilación de fotos y videos.
         </div>
         <h3>${FINAL_VIDEO.titulo}</h3>
         <p>${FINAL_VIDEO.nota}</p>
