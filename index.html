@@ -35,8 +35,8 @@
         <section>
             <div class="section-head">
                 <h2>Sistemas integrados</h2>
-                <p>Haz clic en cualquiera de los 9 cuadros para ver su objetivo, componentes, funcionamiento paso a paso
-                    y alcance real.</p>
+                <p>Haz clic en cualquiera de los 9 cuadros para ver su video, objetivo, componentes, funcionamiento paso
+                    a paso y alcance real.</p>
             </div>
             <div id="modules-container" class="grid"></div>
         </section>
@@ -44,7 +44,7 @@
         <section>
             <div class="section-head">
                 <h2>Video recopilación final</h2>
-                <p>Espacio reservado para la compilación general de fotos y videos de todos los proyectos.</p>
+                <p>Compilación general de fotos y videos de todos los proyectos.</p>
             </div>
             <div id="final-video-slot" class="video-slot"></div>
         </section>
@@ -81,9 +81,10 @@
     <script>
         const FINAL_VIDEO = {
             titulo: "Compilación General — Casa Inteligente (5IM9)",
-            nota: "Espacio listo para insertar la compilación final de fotos y videos.",
+            nota: "Recopilación general de los sistemas desarrollados en el proyecto.",
             mp4Url: "",
-            youtubeEmbedUrl: ""
+            fallbacks: [],
+            youtubeEmbedUrl: "https://www.youtube.com/embed/1xM4gEpY2y8"
         };
 
         const MODULES = [
@@ -91,6 +92,8 @@
                 titulo: "1. Cubierta Cinética Híbrida (SCCH)",
                 extra: "ATmega328P · PMMA + Aluminio · Filtración",
                 foto: "assets/fotos/cubierta.jpeg",
+                video: "assets/videos/p1.mp4",
+                videoFallbacks: ["assets/videos/p1.mov", "assets/videos/p1.webm"],
                 horizontal: false,
                 resumen: "Envolvente arquitectónica móvil con modo bioclimático termorregulador y cosecha pluvial con tren de filtración multiestrato.",
                 objetivo: "Regular la ganancia calórica hacia el interior mediante lamas orientables y captar agua de lluvia con sellado hermético y filtración físico-química.",
@@ -107,6 +110,8 @@
                 titulo: "2. Puerta automática de bienvenida",
                 extra: "PIC16F887 · Sensor · LCD 16x2 · Servo",
                 foto: "assets/fotos/puerta .jpeg",
+                video: "assets/videos/p2.mp4",
+                videoFallbacks: ["assets/videos/p2.mov", "assets/videos/p2.webm"],
                 horizontal: false,
                 resumen: "Acceso principal automatizado con detección de presencia, mensaje 'Hola, bienvenidos' en LCD y apertura con servomotor.",
                 objetivo: "Facilitar el ingreso a la vivienda detectando la presencia de una persona, mostrando un mensaje en pantalla LCD y accionando un mecanismo de apertura.",
@@ -122,6 +127,8 @@
                 titulo: "3. Sensor de humedad para plantas",
                 extra: "PIC16F887 · Sensor humedad · LEDs",
                 foto: "assets/fotos/sensordehumedad.png",
+                video: "assets/videos/p3.mp4",
+                videoFallbacks: ["assets/videos/p3.mov", "assets/videos/p3.webm"],
                 horizontal: true,
                 resumen: "Monitoreo de humedad en la tierra de macetas con indicadores LED rojo y verde para orientar el riego doméstico.",
                 objetivo: "Detectar la humedad de la tierra mediante el PIC16F887 y mostrar su estado visualmente con LEDs para apoyar el cuidado de las plantas.",
@@ -137,6 +144,8 @@
                 titulo: "4. Radar de proximidad y seguridad",
                 extra: "Sensor Sharp · Servo · LCD 16x2 · Clave",
                 foto: "assets/fotos/proximidad.jpeg",
+                video: "assets/videos/p4.mp4",
+                videoFallbacks: ["assets/videos/p4.mov", "assets/videos/p4.webm"],
                 horizontal: false,
                 resumen: "Radar perimetral de 2.0 a 5.0 m con barrido por servomotor, tres zonas de alerta audiovisual y clave de 4 dígitos.",
                 objetivo: "Detectar objetos en un rango de 2 a 5 metros mediante triangulación óptica infrarroja con barrido angular y controlar alertas por contraseña.",
@@ -152,6 +161,8 @@
                 titulo: "5. Cochera automatizada",
                 extra: "Arduino UNO · HC-SR04 · Servomotor",
                 foto: "assets/fotos/cochera.jpeg",
+                video: "assets/videos/p5.mp4",
+                videoFallbacks: ["assets/videos/p5.mov", "assets/videos/p5.webm"],
                 horizontal: false,
                 resumen: "Barrera vehicular automática controlada con Arduino UNO y sensor ultrasónico HC-SR04 sobre maqueta de garaje.",
                 objetivo: "Automatizar la apertura y cierre de una barrera de estacionamiento al detectar la llegada de un vehículo.",
@@ -167,6 +178,8 @@
                 titulo: "6. Vehículo autónomo de seguridad",
                 extra: "PIC16F887 (Ensamblador) · 4 Sensores",
                 foto: "assets/fotos/carro.png",
+                video: "assets/videos/p6.mp4",
+                videoFallbacks: ["assets/videos/p6.mov", "assets/videos/p6.webm"],
                 horizontal: false,
                 resumen: "Robot móvil programado en Ensamblador (MPASM) con modos patrulla/centinela, evasión y paro de emergencia ante gas o humo.",
                 objetivo: "Patrullar entornos domésticos, evadir obstáculos y fronteras metálicas, y detener los motores ante detección de gases inflamables o humo.",
@@ -182,6 +195,8 @@
                 titulo: "7. Boiler inteligente",
                 extra: "PIC16F887 · Inductivo · Servo · LED RGB",
                 foto: "assets/fotos/boiler.jpeg",
+                video: "assets/videos/p7.mp4",
+                videoFallbacks: ["assets/videos/p7.mov", "assets/videos/p7.webm"],
                 horizontal: false,
                 resumen: "Prototipo demostrativo de giro automatizado de perilla con servomotor, sensor inductivo, LED RGB y tonos en bocina.",
                 objetivo: "Demostrar el accionamiento electromecánico de una perilla de encendido/apagado mediante un sensor inductivo y retroalimentación visual y sonora.",
@@ -197,6 +212,8 @@
                 titulo: "8. Aire acondicionado automático",
                 extra: "PIC16F887 · TMP36 · LCD 1602A · MOSFET",
                 foto: "assets/fotos/aire-acondicionado.jpeg",
+                video: "assets/videos/p8.mp4",
+                videoFallbacks: ["assets/videos/p8.mov", "assets/videos/p8.webm"],
                 horizontal: false,
                 resumen: "Regulación térmica ambiental con sensor analógico TMP36, lectura en pantalla LCD 1602A y control de ventiladores por MOSFET.",
                 objetivo: "Medir la temperatura ambiente mediante conversión analógico-digital en el PIC16F887, mostrarla en pantalla LCD y activar ventiladores según las condiciones programadas.",
@@ -212,6 +229,8 @@
                 titulo: "9. Dispensador de croquetas",
                 extra: "PIC16F887 · Módulo RTC · LCD · Motor",
                 foto: "assets/fotos/croquetas.jpeg",
+                video: "assets/videos/p9.mp4",
+                videoFallbacks: ["assets/videos/p9.mov", "assets/videos/p9.webm"],
                 horizontal: false,
                 resumen: "Dispensador automático de alimento para mascotas con hasta 3 horarios programables, reloj RTC, LCD y despacho manual.",
                 objetivo: "Automatizar la alimentación de perros o gatos en horarios predefinidos mediante un módulo RTC, botones físicos y pantalla LCD.",
@@ -232,6 +251,20 @@
         const modalBody = document.getElementById("modal-body");
         const closeModalBtn = document.getElementById("close-modal-btn");
 
+        function attachVideoFallback(videoEl, mainSrc, fallbacks = [], onAllFailed = null) {
+            const candidates = [mainSrc, ...fallbacks].filter(Boolean);
+            let idx = 0;
+            videoEl.addEventListener("error", () => {
+                idx += 1;
+                if (idx < candidates.length) {
+                    videoEl.src = encodeURI(candidates[idx]);
+                    videoEl.load();
+                } else if (typeof onAllFailed === "function") {
+                    onAllFailed();
+                }
+            });
+        }
+
         function openModuleDetail(modulo) {
             modalTag.textContent = modulo.extra;
             modalTitle.textContent = modulo.titulo;
@@ -241,10 +274,18 @@
                 ? `<div class="modal-media-wrap"><img src="${encodeURI(modulo.foto)}" alt="${modulo.titulo}" class="modal-img${rotateClass}" /></div>`
                 : `<div class="modal-media-placeholder">Espacio listo para imagen del módulo: coloca tu archivo en <code>assets/fotos/</code> y escríbelo en <code>foto</code>.</div>`;
 
+            const videoHtml = modulo.video
+                ? `<div class="detail-block" id="modal-video-block">
+             <h4>Video del proyecto</h4>
+             <video src="${encodeURI(modulo.video)}" controls preload="metadata" style="width:100%;max-height:320px;border-radius:10px;background:#160c11;"></video>
+           </div>`
+                : "";
+
             const stepsHtml = modulo.funcionamiento.map(paso => `<li>${paso}</li>`).join("");
 
             modalBody.innerHTML = `
         ${mediaHtml}
+        ${videoHtml}
         <div class="detail-block">
           <h4>Objetivo</h4>
           <p>${modulo.objetivo}</p>
@@ -263,11 +304,21 @@
         </div>
       `;
 
+            const modalVideoEl = modalBody.querySelector("video");
+            if (modalVideoEl) {
+                attachVideoFallback(modalVideoEl, modulo.video, modulo.videoFallbacks, () => {
+                    const block = document.getElementById("modal-video-block");
+                    if (block) block.style.display = "none";
+                });
+            }
+
             modal.classList.add("open");
             document.body.style.overflow = "hidden";
         }
 
         function closeModal() {
+            const playingVideo = modalBody.querySelector("video");
+            if (playingVideo) playingVideo.pause();
             modal.classList.remove("open");
             document.body.style.overflow = "";
         }
@@ -289,7 +340,7 @@
           <span class="tag">${modulo.extra}</span>
           <h3>${modulo.titulo}</h3>
           <p>${modulo.resumen}</p>
-          <span class="card-cta">Ver funcionamiento completo →</span>
+          <span class="card-cta">Ver video y funcionamiento completo →</span>
         </div>
       `;
 
@@ -313,19 +364,7 @@
         });
 
         const videoSlot = document.getElementById("final-video-slot");
-        if (FINAL_VIDEO.youtubeEmbedUrl) {
-            videoSlot.innerHTML = `
-        <iframe src="${FINAL_VIDEO.youtubeEmbedUrl}" height="380" allowfullscreen></iframe>
-        <h3>${FINAL_VIDEO.titulo}</h3>
-        <p>${FINAL_VIDEO.nota}</p>
-      `;
-        } else if (FINAL_VIDEO.mp4Url) {
-            videoSlot.innerHTML = `
-        <video src="${FINAL_VIDEO.mp4Url}" controls></video>
-        <h3>${FINAL_VIDEO.titulo}</h3>
-        <p>${FINAL_VIDEO.nota}</p>
-      `;
-        } else {
+        function renderVideoPlaceholder() {
             videoSlot.innerHTML = `
         <div class="placeholder-box">
           <strong>Espacio reservado para video final</strong><br />
@@ -334,6 +373,24 @@
         <h3>${FINAL_VIDEO.titulo}</h3>
         <p>${FINAL_VIDEO.nota}</p>
       `;
+        }
+
+        if (FINAL_VIDEO.youtubeEmbedUrl) {
+            videoSlot.innerHTML = `
+        <iframe src="${FINAL_VIDEO.youtubeEmbedUrl}" height="380" allowfullscreen></iframe>
+        <h3>${FINAL_VIDEO.titulo}</h3>
+        <p>${FINAL_VIDEO.nota}</p>
+      `;
+        } else if (FINAL_VIDEO.mp4Url) {
+            videoSlot.innerHTML = `
+        <video id="final-video-player" src="${encodeURI(FINAL_VIDEO.mp4Url)}" controls preload="metadata"></video>
+        <h3>${FINAL_VIDEO.titulo}</h3>
+        <p>${FINAL_VIDEO.nota}</p>
+      `;
+            const finalPlayer = document.getElementById("final-video-player");
+            attachVideoFallback(finalPlayer, FINAL_VIDEO.mp4Url, FINAL_VIDEO.fallbacks, renderVideoPlaceholder);
+        } else {
+            renderVideoPlaceholder();
         }
     </script>
 </body>
